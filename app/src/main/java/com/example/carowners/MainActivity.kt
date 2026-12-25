@@ -12,6 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.carowners.ui.theme.CarOwnersTheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,10 +23,25 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CarOwnersTheme {
+                var showRegister by remember { mutableStateOf(false) }
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    LoginScreen(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+
+                    if (showRegister) {
+                        RegisterScreen(
+                            modifier = Modifier.padding(innerPadding),
+                            onBackClick = {
+                                showRegister = false
+                            }
+                        )
+                    } else {
+                        LoginScreen(
+                            modifier = Modifier.padding(innerPadding),
+                            onRegisterClick = {
+                                showRegister = true
+                            }
+                        )
+                    }
                 }
             }
         }
